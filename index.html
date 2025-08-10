@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JhowllCurtor - Criar Link</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 60px);
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        input, textarea, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+        }
+        input, textarea {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        button {
+            background: #00c853;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #00a844;
+        }
+        .link-gerado {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 6px;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+    <header>JhowllCurtor - Criar Link</header>
+    <main>
+        <div class="card">
+            <label for="titulo">Título da Recompensa</label>
+            <input type="text" id="titulo" placeholder="Ex: Download do script secreto">
+            
+            <label for="descricao">Descrição da ação</label>
+            <textarea id="descricao" placeholder="Ex: Siga meu Instagram @jhowll"></textarea>
+            
+            <label for="link">Link da Recompensa</label>
+            <input type="text" id="link" placeholder="Cole aqui o link da recompensa">
+            
+            <button onclick="gerarLink()">Gerar Link</button>
+            
+            <div id="resultado" class="link-gerado" style="display:none;"></div>
+        </div>
+    </main>
+
+    <script>
+        function gerarLink(){
+            let titulo = document.getElementById('titulo').value.trim();
+            let descricao = document.getElementById('descricao').value.trim();
+            let link = document.getElementById('link').value.trim();
+
+            if(!titulo || !descricao || !link){
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            let url = `https://jhowllcurtor.com/recompensa?t=${encodeURIComponent(titulo)}&d=${encodeURIComponent(descricao)}&l=${encodeURIComponent(link)}`;
+            document.getElementById('resultado').style.display = 'block';
+            document.getElementById('resultado').innerHTML = `<strong>Link Gerado:</strong><br><a href="${url}" target="_blank">${url}</a>`;
+        }
+    </script>
+</body>
+</html>
